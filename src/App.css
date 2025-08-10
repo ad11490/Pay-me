@@ -1,95 +1,248 @@
 
-*{
+ * {
   margin: 0;
   padding: 0;
-  
+  box-sizing: border-box;
 }
 
-body{
-  background-color :whites;
+body {
+  background-color: white;
+  font-size: 16px;
+  line-height: 1.6;
 }
-#main-container{
-  min-height: calc(100vh - 3rem - 7rem );
+
+#main-container {
+  min-height: calc(100vh - 3rem - 7rem);
+  padding: 0 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
 }
-#top-main{
-  height: 6rem;
+
+#top-main {
+  height: auto;
+  min-height: 6rem;
   background-color: beige;
   border-radius: 5px;
   margin-top: 1rem;
+  padding: 2rem 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
 }
-#mid-main{
-  height: 12rem;
-  background-color: white smoke;
-  margin:15px;
-  
-  
+
+#mid-main {
+  height: auto;
+  min-height: 12rem;
+  background-color: whitesmoke;
+  margin: 15px 0;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  border-radius: 5px;
 }
-#head-span{
-  font-family:var(--main-font-family) ;
-  
-}
-#tnx-head{
+
+#head-span {
   font-family: var(--main-font-family);
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  text-align: center;
+  line-height: 1.2;
 }
-#block-head{
+
+#tnx-head, #block-head {
   font-family: var(--main-font-family);
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  margin-bottom: 1rem;
+  text-align: center;
 }
-#head2{
+
+#head2 {
   font-family: var(--head-font-family);
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  text-align: center;
+  margin-bottom: 1rem;
 }
-#Qr{
-  height: 8pc;
-  width: 8pc;
-  transform: translateX(50%);
+
+#Qr {
+  height: clamp(120px, 20vw, 200px);
+  width: clamp(120px, 20vw, 200px);
+  transform: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
+
 .App {
   font-family: Arial, sans-serif;
-  padding: 20px;
+  padding: 0;
+  max-width: 100%;
 }
 
 .dashboard {
   display: flex;
   justify-content: space-between;
+  gap: 2rem;
+  padding: 2rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .latest-blocks, .latest-transactions {
   width: 48%;
-
-}
-#tnx-head , #block-head{
-  
+  flex: 1;
 }
 
 .block, .transaction {
   border: 1px solid #ddd;
-  padding: 10px;
-  margin-bottom: 10px;
-  border-radius: 5px;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 8px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background-color: white;
+}
+
+.block:hover, .transaction:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .block-info, .transaction-info {
   flex-grow: 1;
-  padding: 0 10px;
+  padding: 0 15px;
+  min-width: 0;
 }
 
 .block-id, .transaction-id {
   width: 20%;
   font-weight: bold;
+  font-size: 14px;
+  word-break: break-all;
+  min-width: 100px;
 }
 
 .block-reward, .transaction-amount {
   width: 20%;
   text-align: right;
+  font-weight: 600;
+  color: #6b5b95;
+  min-width: 80px;
 }
 
 a {
   color: #6b5b95;
   text-decoration: none;
+  transition: color 0.3s ease;
 }
 
 a:hover {
   text-decoration: underline;
+  color: #5a4d85;
+}
+
+/* Tablet Styles */
+@media (max-width: 1024px) {
+  .dashboard {
+    gap: 1.5rem;
+    padding: 1.5rem 1rem;
+  }
+  
+  .block, .transaction {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .block-info, .transaction-info {
+    padding: 0;
+    width: 100%;
+  }
+  
+  .block-id, .transaction-id,
+  .block-reward, .transaction-amount {
+    width: 100%;
+    text-align: left;
+  }
+  
+  .block-reward, .transaction-amount {
+    font-size: 16px;
+    margin-top: 0.5rem;
+  }
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+  #main-container {
+    padding: 0 0.5rem;
+  }
+  
+  #top-main {
+    margin-top: 0.5rem;
+    padding: 1.5rem 1rem;
+    min-height: 5rem;
+  }
+  
+  #mid-main {
+    margin: 10px 0;
+    padding: 1.5rem 1rem;
+    gap: 1.5rem;
+    text-align: center;
+  }
+  
+  .dashboard {
+    flex-direction: column;
+    gap: 2rem;
+    padding: 1rem 0.5rem;
+  }
+  
+  .latest-blocks, .latest-transactions {
+    width: 100%;
+  }
+  
+  .block, .transaction {
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  
+  .block-info, .transaction-info {
+    font-size: 14px;
+  }
+  
+  .block-id, .transaction-id {
+    font-size: 13px;
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* Small Mobile Styles */
+@media (max-width: 480px) {
+  #top-main, #mid-main {
+    margin: 0.5rem 0;
+    padding: 1rem 0.5rem;
+  }
+  
+  #head-span {
+    font-size: 1.25rem;
+  }
+  
+  #head2 {
+    font-size: 1rem;
+  }
+  
+  .block, .transaction {
+    padding: 10px;
+    font-size: 13px;
+  }
+  
+  #tnx-head, #block-head {
+    font-size: 1.1rem;
+  }
+  
+  .dashboard {
+    padding: 1rem 0.25rem;
+  }
 }
